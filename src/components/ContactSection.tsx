@@ -142,6 +142,21 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
               </a>
 
               <a
+                href="https://www.instagram.com/wallacepereira.dev/"
+                target="_blank"
+                rel="noreferrer"
+                className="py-4 flex items-center justify-between group"
+              >
+                <div className="space-y-0.5">
+                  <span className="text-xs font-mono uppercase text-theme-muted block">Instagram</span>
+                  <span className="text-sm font-mono text-theme-text group-hover:text-theme-dim transition-colors">
+                    @wallacepereira.dev
+                  </span>
+                </div>
+                <ArrowUpRight className="w-3.5 h-3.5 text-theme-muted group-hover:text-theme-text group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </a>
+
+              <a
                 href={`https://wa.me/5521999688381?text=${encodeURIComponent(
                   language === 'pt'
                     ? 'Olá, Wallace! Vi seu portfólio e gostaria de conversar sobre uma oportunidade / projeto.'

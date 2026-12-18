@@ -109,8 +109,8 @@ export default function Hero({ projects }: HeroProps) {
 
               <p className="max-w-xl text-[15px] sm:text-base leading-relaxed text-theme-dim">
                 {language === 'pt'
-                  ? 'Desenvolvo aplicações web e integrações com React, Angular, Node.js e PostgreSQL. Também construo automações com n8n e agentes de IA para reduzir tarefas manuais e melhorar operações.'
-                  : 'I build web applications and integrations with React, Angular, Node.js, and PostgreSQL. I also develop automations with n8n and AI agents to eliminate manual tasks and streamline operations.'}
+                  ? 'Construo automações e agentes de IA em produção que tiram trabalho manual de operação real: atendimento, qualificação de leads e fechamento de caixa rodando sozinhos, com React, Angular, Node.js, PostgreSQL e n8n por baixo.'
+                  : 'I build production automations and AI agents that take manual work out of real operations: customer support, lead qualification and cash closing running on their own, powered by React, Angular, Node.js, PostgreSQL and n8n.'}
               </p>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-1">

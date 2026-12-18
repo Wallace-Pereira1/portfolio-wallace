@@ -13,6 +13,8 @@ const highlights: Record<string, { pt: string; en: string }> = {
   '06': { pt: 'Pedidos da mesa direto à cozinha', en: 'Table orders straight to the kitchen' },
   '07': { pt: 'Extração validada com Zod', en: 'Extraction validated with Zod' },
   '08': { pt: 'Auditoria fiscal preventiva', en: 'Preventive tax auditing' },
+  '09': { pt: 'Da caixa de e-mail para o sistema', en: 'From email inbox to system' },
+  '10': { pt: 'Fechamento validado contra o ERP', en: 'Closing validated against the ERP' },
   capcrj: { pt: 'Engenharia elétrica traduzida em uma experiência digital.', en: 'Electrical engineering in a digital experience.' },
 };
 

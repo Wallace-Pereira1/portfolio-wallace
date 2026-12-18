@@ -95,7 +95,7 @@ export const domainBlueprintsPt: Record<string, DomainBlueprintData> = {
       {
         step: '02',
         name: 'Gateway de Negócio',
-        tech: 'Node.js / Express',
+        tech: 'Node.js / Express · Python (apoio)',
         metric: 'Async Non-blocking',
         description: 'Camada de serviços desacoplada com tratamento centralizado de erros e regras de negócio.',
       },
@@ -175,7 +175,7 @@ export const domainBlueprintsPt: Record<string, DomainBlueprintData> = {
         id: '02',
         title: 'Agente de Qualificação Imobiliária',
         role: 'Engenheiro de IA & Automação',
-        highlight: 'n8n · LLM · CRM ARBO · OCR de Placas · Agenda Google',
+        highlight: 'n8n · LLM · CRM ARBO · Link do anúncio · Agenda Google',
       },
       {
         id: '07',
@@ -193,9 +193,9 @@ export const domainBlueprintsPt: Record<string, DomainBlueprintData> = {
   },
   '04': {
     index: '04',
-    pipelineTitle: 'Pipeline de Entrega Contínua & Confiabilidade',
+    pipelineTitle: 'Pipeline de Publicação & Confiabilidade',
     pipelineSubtitle: 'Do commit ao deploy global na edge com testes e documentação reprodutível',
-    guaranteeBadge: 'Zero Downtime · CI/CD Gates · Edge CDN',
+    guaranteeBadge: 'Deploy contínuo · Edge CDN',
     steps: [
       {
         step: '01',
@@ -206,10 +206,10 @@ export const domainBlueprintsPt: Record<string, DomainBlueprintData> = {
       },
       {
         step: '02',
-        name: 'Portões de Qualidade (CI)',
-        tech: 'GitHub Actions',
-        metric: 'Automated Checks',
-        description: 'Execução automatizada de linter, checagem de tipos estritos e testes.',
+        name: 'Checagem de Tipos e Build',
+        tech: 'TypeScript / Vite',
+        metric: 'Strict Types',
+        description: 'Validação de tipos estritos e build de produção antes de publicar.',
       },
       {
         step: '03',
@@ -230,7 +230,7 @@ export const domainBlueprintsPt: Record<string, DomainBlueprintData> = {
       {
         id: '03',
         title: 'Plataforma de Investimentos',
-        role: 'DevOps & CI/CD',
+        role: 'Publishing & Deploy',
         highlight: 'Vercel Edge · TypeScript build · Continuous Deployment',
       },
       {
@@ -402,7 +402,7 @@ export const domainBlueprintsEn: Record<string, DomainBlueprintData> = {
         id: '01',
         title: 'Real Estate Autonomous Agent',
         role: 'AI & Automation Engineer',
-        highlight: 'n8n · LLM · ARBO CRM · Street Sign OCR · Google Calendar',
+        highlight: 'n8n · LLM · ARBO CRM · Listing link · Google Calendar',
       },
       {
         id: '05',
@@ -420,9 +420,9 @@ export const domainBlueprintsEn: Record<string, DomainBlueprintData> = {
   },
   '04': {
     index: '04',
-    pipelineTitle: 'Continuous Delivery & Reliability Pipeline',
-    pipelineSubtitle: 'From git commit to global edge deployment with automated gates and reproducible docs',
-    guaranteeBadge: 'Zero Downtime · CI/CD Gates · Edge CDN',
+    pipelineTitle: 'Publishing & Reliability Pipeline',
+    pipelineSubtitle: 'From git commit to global edge deployment with type checks and reproducible docs',
+    guaranteeBadge: 'Continuous deploy · Edge CDN',
     steps: [
       {
         step: '01',
@@ -433,10 +433,10 @@ export const domainBlueprintsEn: Record<string, DomainBlueprintData> = {
       },
       {
         step: '02',
-        name: 'Quality Gates (CI)',
-        tech: 'GitHub Actions',
-        metric: 'Automated Checks',
-        description: 'Automated linter checks, strict type validation, and unit test suites.',
+        name: 'Type Check & Build',
+        tech: 'TypeScript / Vite',
+        metric: 'Strict Types',
+        description: 'Strict type validation and production build before publishing.',
       },
       {
         step: '03',
@@ -447,7 +447,7 @@ export const domainBlueprintsEn: Record<string, DomainBlueprintData> = {
       },
       {
         step: '04',
-        name: 'Edge Deployment (CD)',
+        name: 'Edge Deployment',
         tech: 'Vercel / Edge CDN',
         metric: 'Zero-Downtime',
         description: 'Global multi-region edge rollout with atomic cache invalidation and quick rollbacks.',
@@ -457,7 +457,7 @@ export const domainBlueprintsEn: Record<string, DomainBlueprintData> = {
       {
         id: '02',
         title: 'Investment Portfolio Platform',
-        role: 'DevOps & CI/CD',
+        role: 'Publishing & Deploy',
         highlight: 'Vercel Edge · TypeScript build · Continuous Deployment',
       },
       {
