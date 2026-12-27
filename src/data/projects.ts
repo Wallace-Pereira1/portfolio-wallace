@@ -1,6 +1,52 @@
 import type { Project } from '../types.ts';
+import { viramareCapa } from '../assets/viramare-capa.ts';
 
 export const projectsPt: Project[] = [
+  {
+    id: '11',
+    title: 'Vira Maré',
+    subtitle: 'Vale ir à praia agora no Rio? Índice de 0 a 100, veredito com motivo e relatos de quem está na areia.',
+    tagline: 'Produto próprio que ajuda a decidir se vale ir à praia agora no Rio, com índice de 0 a 100 para 20 praias, veredito com motivo e relatos de quem está na areia.',
+    description: 'Produto próprio que ajuda a decidir se vale ir à praia agora no Rio, com índice de 0 a 100 para 20 praias, veredito com motivo e relatos de quem está na areia.',
+    modalTitle: 'Vira Maré - Vale ir à praia agora no Rio?',
+    modalIntroduction: 'Produto próprio em produção: índice de 0 a 100 para 20 praias do Rio, veredito com o motivo, janela das próximas horas e relatos de quem está na areia.',
+    category: 'web_product',
+    customCategory: 'Produto Web & Dados em Tempo Real',
+    role: 'Produto próprio · Desenvolvedor Full Stack',
+    year: '2026',
+    period: '2026 · Produção',
+    status: 'Publicado no Cloudflare Pages',
+    challenge: 'Previsão do tempo genérica não responde a pergunta real de quem mora no Rio: vale sair de casa para a praia agora? Céu, chuva, vento e mar mudam por praia e por hora, e a leitura crua de nuvem pode punir um céu azul com nuvem alta e fina.',
+    solution: 'Construí o Vira Maré em React, TypeScript e Vite, com Supabase para banco, login e armazenamento e publicação no Cloudflare Pages. O índice de 0 a 100 avalia a janela das próximas 3 horas de cada uma das 20 praias, combinando céu e sol, chuva, vento e ondas, e entrega o veredito com o motivo em linguagem simples. A nuvem que entra na conta é a efetiva, que bloqueia o sol, ponderando as camadas e o sol direto. Quem está na areia publica relatos com login, e dá para ajustar os pesos do índice por perfil: Padrão, Carioca raiz, Surf e Família.',
+    impact: 'Produto publicado e em uso, com relatos reais de quem está na areia, página de perguntas frequentes e política de privacidade. Praias da Baía de Guanabara aparecem com informação limitada e sem índice, sem inventar nota onde o dado não sustenta.',
+    technologies: ['React', 'TypeScript', 'Vite', 'Supabase', 'Cloudflare Pages', 'Open-Meteo'],
+    imageUrl: viramareCapa,
+    liveUrl: 'https://praiou.pages.dev',
+    featured: true,
+    blocksTitle: 'Estrutura da solução & implementação',
+    workflow: [
+      {
+        step: '01',
+        title: 'Índice de 0 a 100 por praia',
+        description: 'Nota para 20 praias do Rio na janela das próximas 3 horas, com veredito e motivo em linguagem simples.',
+      },
+      {
+        step: '02',
+        title: 'Céu, chuva, vento e mar',
+        description: 'Fatores combinados com nuvem efetiva que bloqueia o sol, sem punir céu azul por nuvem alta e fina.',
+      },
+      {
+        step: '03',
+        title: 'Relatos de quem está na areia',
+        description: 'Feed de impressões reais com login, favoritos e perfil, para cruzar o dado com a praia de verdade.',
+      },
+      {
+        step: '04',
+        title: 'Índice do seu jeito',
+        description: 'Presets Padrão, Carioca raiz, Surf e Família ajustam os pesos, com alertas de segurança sempre visíveis.',
+      },
+    ],
+  },
   {
     id: '01',
     title: 'CAPCRJ Orçamentos Digital',
@@ -261,6 +307,35 @@ export const projectsPt: Project[] = [
 ];
 
 export const projectsEn: Project[] = [
+  {
+    id: '11',
+    title: 'Vira Maré',
+    subtitle: 'Is it worth going to the beach right now in Rio? A 0 to 100 index, a verdict with the reason, and reports from people on the sand.',
+    tagline: 'My own product that helps decide whether the beach is worth it right now in Rio, with a 0 to 100 index for 20 beaches, a verdict with the reason, and reports from people on the sand.',
+    description: 'My own product that helps decide whether the beach is worth it right now in Rio, with a 0 to 100 index for 20 beaches, a verdict with the reason, and reports from people on the sand.',
+    modalTitle: 'Vira Maré - Is the beach worth it right now in Rio?',
+    modalIntroduction: 'My own product in production: a 0 to 100 index for 20 Rio beaches, a verdict with the reason, the next-hours window, and reports from people on the sand.',
+    category: 'web_product',
+    customCategory: 'Web Product & Real-Time Data',
+    role: 'Own product · Full Stack Developer',
+    year: '2026',
+    period: '2026 · Production',
+    status: 'Published on Cloudflare Pages',
+    challenge: 'Generic weather forecasts do not answer the real question for someone in Rio: is it worth leaving home for the beach right now? Sky, rain, wind and sea change by beach and by hour, and raw cloud cover can punish a blue sky under thin high cloud.',
+    solution: 'I built Vira Maré with React, TypeScript and Vite, Supabase for database, login and storage, and Cloudflare Pages for publishing. The 0 to 100 index rates the next 3-hour window for each of the 20 beaches, combining sky and sun, rain, wind and waves, and returns a verdict with the reason in plain language. Cloud cover counts as effective sun-blocking cloud, weighting layers and direct sun. People on the sand post reports with login, and index weights can be tuned by profile: Standard, Carioca raiz, Surf and Family.',
+    impact: 'Published product in real use, with reports from people on the sand, an FAQ page and a privacy policy. Guanabara Bay beaches show limited information and no index, without inventing a score the data cannot support.',
+    technologies: ['React', 'TypeScript', 'Vite', 'Supabase', 'Cloudflare Pages', 'Open-Meteo'],
+    imageUrl: viramareCapa,
+    liveUrl: 'https://praiou.pages.dev',
+    featured: true,
+    blocksTitle: 'Solution Structure & Implementation',
+    workflow: [
+      { step: '01', title: '0 to 100 index per beach', description: 'A score for 20 Rio beaches over the next 3-hour window, with a verdict and reason in plain language.' },
+      { step: '02', title: 'Sky, rain, wind and sea', description: 'Factors combined with effective sun-blocking cloud, without punishing blue sky for thin high cloud.' },
+      { step: '03', title: 'Reports from the sand', description: 'A feed of real impressions with login, favorites and profiles, crossing data with the actual beach.' },
+      { step: '04', title: 'Index your way', description: 'Standard, Carioca raiz, Surf and Family presets tune the weights, with safety warnings always visible.' },
+    ],
+  },
   {
     id: '01',
     title: 'CAPCRJ | Digital Presence & Quotes',
