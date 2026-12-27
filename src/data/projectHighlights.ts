@@ -15,6 +15,7 @@ const highlights: Record<string, { pt: string; en: string }> = {
   '08': { pt: 'Auditoria fiscal preventiva', en: 'Preventive tax auditing' },
   '09': { pt: 'Da caixa de e-mail para o sistema', en: 'From email inbox to system' },
   '10': { pt: 'Fechamento validado contra o ERP', en: 'Closing validated against the ERP' },
+  '11': { pt: 'Índice de 0 a 100 para 20 praias do Rio', en: '0 to 100 index for 20 Rio beaches' },
   capcrj: { pt: 'Engenharia elétrica traduzida em uma experiência digital.', en: 'Electrical engineering in a digital experience.' },
 };
 
