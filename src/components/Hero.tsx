@@ -147,14 +147,14 @@ export default function Hero({ projects }: HeroProps) {
 
             {/* Foto favorita - exibida no desktop à direita do nome e texto */}
             <div className="hidden md:flex shrink-0 items-center justify-center self-center pr-2 lg:pr-6">
-              <div className="relative w-36 h-36 lg:w-44 lg:h-44 xl:w-48 xl:h-48 flex items-center justify-center">
+              <div className="relative w-44 h-44 lg:w-52 lg:h-52 xl:w-56 xl:h-56 flex items-center justify-center">
               <img
                   src={wallaceFoto}
                   alt="Wallace de Carvalho Pereira"
                   className="w-full h-full object-cover rounded-2xl pointer-events-none select-none drop-shadow-md"
                   loading="eager"
-                  width={192}
-                  height={192}
+                  width={224}
+                  height={224}
                 />
               </div>
             </div>
