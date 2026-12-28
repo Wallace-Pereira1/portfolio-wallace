@@ -1,5 +1,6 @@
 import type { Project } from '../types.ts';
 import { viramareCapa } from '../assets/viramare-capa.ts';
+import { capcrjCapa, extratorCapa, fechamentoCapa, imobiliariaCapa, sacCapa } from '../assets/capas-projetos.ts';
 
 export const projectsPt: Project[] = [
   {
@@ -67,6 +68,7 @@ export const projectsPt: Project[] = [
     impact: 'Site publicado em endereço público (https://capcrj.pages.dev), recebimento dos formulários confirmado em testes práticos e integração de publicação contínua ativa com o repositório no GitHub.',
     technologies: ['React', 'TypeScript', 'Vite', 'Web3Forms', 'Cloudflare Pages'],
     liveUrl: 'https://capcrj.pages.dev',
+    imageUrl: capcrjCapa,
     featured: true,
     blocksTitle: 'Estrutura da solução & implementação',
     workflow: [
@@ -113,7 +115,7 @@ export const projectsPt: Project[] = [
     solution: 'Desenvolvi um agente de IA conectado ao CRM ARBO Imóveis e à entrada de leads por webhooks da OLX. No contato passivo, o cliente manda o link do anúncio ou o endereço e o agente cruza com o CRM, continuando o atendimento com as informações completas do imóvel e da agenda de visitação. No contato ativo, quem cadastrou interesse recebe disparo no WhatsApp e no e-mail, com cuidado na segurança do número. Dúvida, atrito ou caso que o agente não sabe vai para o humano, sem inventar resposta.',
     impact: 'O fluxo reúne triagem, consulta ao CRM e preparação do agendamento, reduzindo a alternância manual entre ferramentas. O corretor permanece responsável pelo atendimento que exige negociação ou decisão humana.',
     technologies: ['n8n', 'LLM', 'APIs REST & Webhooks', 'CRM ARBO Imóveis', 'OLX', 'Google Calendar API', 'PostgreSQL / Supabase', 'Disparo de E-mail'],
-    // imageUrl: realEstateAiImg,
+    imageUrl: imobiliariaCapa,
     featured: true,
     workflow: [
       {
@@ -241,7 +243,7 @@ export const projectsPt: Project[] = [
     solution: 'Desenvolvi um pipeline estruturado utilizando Gemini 2.0 Flash como motor analítico de visão documental, acoplado a uma camada rigorosa de parsing tipado em TypeScript com validações de esquema via Zod antes da persistência downstream em banco relacional.',
     impact: 'A validação tipada antes da persistência ajuda a reduzir correções manuais e rejeitar documentos fora do formato esperado.',
     technologies: ['TypeScript', 'Node.js', 'Gemini 2.0 Flash', 'Zod Schemas', 'Python', 'PostgreSQL'],
-    // imageUrl: documentOcrImg,
+    imageUrl: extratorCapa,
   },
   {
     id: '08',
@@ -268,7 +270,7 @@ export const projectsPt: Project[] = [
     solution: 'Construí o sistema acelerado com IA, com engenharia para sustentar em produção: cada caso vira um card com status, histórico e responsável, com visão em planilha e em kanban, prioridades, agenda, indicadores e fluxo de logística reversa. Frontend em React e TypeScript conectado a uma API Express.',
     impact: 'Menos retrabalho e mais clareza para o time de atendimento: nada se perde na caixa de e-mail e cada caso tem dono, etapa e histórico visíveis.',
     technologies: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Express', 'SQLite', 'Vercel'],
-    imageUrl: '/projects/sac-manager-dashboard.png',
+    imageUrl: sacCapa,
     liveUrl: 'https://sac-manager.vercel.app/',
     featured: true,
     modalTitle: 'SAC Manager - Da caixa de e-mail para o sistema',
@@ -295,6 +297,7 @@ export const projectsPt: Project[] = [
     solution: 'A funcionária fecha direto pelo WhatsApp, num formulário guiado em etapas: vendas e clientes, trocas e Pix, boletas e observações, com resumo para conferir antes de finalizar. O n8n valida os dados cruzando o que a loja informou com o ERP, fazendo a prova real com ajuste das trocas. Se bate, confirma. Se não bate, a divergência aparece na hora.',
     impact: 'O resumo do fechamento cai pronto no grupo da gerência e dos donos, com meta do dia e do mês, projeção e quanto falta. Ninguém monta relatório na mão e a conferência deixa de depender de uma pessoa só.',
     technologies: ['n8n', 'WhatsApp Flows', 'Integração com ERP', 'Webhooks', 'APIs REST'],
+    imageUrl: fechamentoCapa,
     featured: true,
     blocksTitle: 'Estrutura da solução & implementação',
     workflow: [
@@ -356,6 +359,7 @@ export const projectsEn: Project[] = [
     impact: 'Live deployment on public URL (https://capcrj.pages.dev), practical verification of form delivery, and active CI/CD pipeline integrated with GitHub.',
     technologies: ['React', 'TypeScript', 'Vite', 'Web3Forms', 'Cloudflare Pages'],
     liveUrl: 'https://capcrj.pages.dev',
+    imageUrl: capcrjCapa,
     featured: true,
     blocksTitle: 'Solution Structure & Implementation',
     workflow: [
@@ -402,7 +406,7 @@ export const projectsEn: Project[] = [
     solution: 'Built an AI agent connected to ARBO CRM and OLX lead webhooks. In passive contact, the client sends the listing link or the address and the agent matches it in the CRM, continuing with full property details and the visit schedule. In active contact, people who registered interest get a WhatsApp and email outreach, with care for number safety. Doubts, friction or anything the agent does not know go to a human, with no invented answers.',
     impact: 'The workflow brings triage, CRM lookup, and visit preparation together, reducing manual switching between tools. Brokers remain responsible for negotiations and decisions that require human judgment.',
     technologies: ['n8n', 'LLM', 'REST APIs & Webhooks', 'ARBO Real Estate CRM', 'OLX', 'Google Calendar API', 'PostgreSQL / Supabase', 'Email Notifications'],
-    // imageUrl: realEstateAiImg,
+    imageUrl: imobiliariaCapa,
     featured: true,
     workflow: [
       {
@@ -530,7 +534,7 @@ export const projectsEn: Project[] = [
     solution: 'Engineered an automated parsing engine utilizing Gemini 2.0 Flash for visual token extraction, coupled with rigorous TypeScript Zod schema casting before downstream relational storage.',
     impact: 'Typed validation before persistence helps reduce manual corrections and reject documents outside the expected schema.',
     technologies: ['TypeScript', 'Node.js', 'Gemini 2.0 Flash', 'Zod Schemas', 'Python', 'PostgreSQL'],
-    // imageUrl: documentOcrImg,
+    imageUrl: extratorCapa,
   },
   {
     id: '08',
@@ -557,7 +561,7 @@ export const projectsEn: Project[] = [
     solution: 'Built the system accelerated with AI, with engineering to sustain it in production: every case becomes a card with status, history and owner, in spreadsheet and kanban views, with priorities, calendar, indicators and reverse-logistics flow. React and TypeScript frontend connected to an Express API.',
     impact: 'Less rework and more clarity for the support team: nothing gets lost in the inbox and every case has an owner, a stage and a visible history.',
     technologies: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Express', 'SQLite', 'Vercel'],
-    imageUrl: '/projects/sac-manager-dashboard.png',
+    imageUrl: sacCapa,
     liveUrl: 'https://sac-manager.vercel.app/',
     featured: true,
     modalTitle: 'SAC Manager - From email inbox to system',
@@ -584,6 +588,7 @@ export const projectsEn: Project[] = [
     solution: 'The employee closes right over WhatsApp, in a guided step-by-step form: sales and customers, exchanges and Pix, slips and notes, with a summary to review before finishing. n8n validates the data by crossing what the store reported with the ERP, running the real proof with exchange adjustments. If it matches, it confirms. If not, the divergence shows up right away.',
     impact: 'The closing summary lands ready in the management and owners group, with daily and monthly targets, projection and remaining amount. Nobody builds reports by hand and checking no longer depends on a single person.',
     technologies: ['n8n', 'WhatsApp Flows', 'ERP Integration', 'Webhooks', 'REST APIs'],
+    imageUrl: fechamentoCapa,
     featured: true,
     blocksTitle: 'Solution Structure & Implementation',
     workflow: [
