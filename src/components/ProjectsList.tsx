@@ -18,10 +18,14 @@ export default function ProjectsList({ projects, language }: ProjectsListProps) 
   const isLight = isLightTheme(theme);
   const isEnglish = language === 'en';
   const featuredOrder = ['02', '09', '10', '07', '01', '11'];
-  const featuredProjects = featuredOrder
-    .map((id) => projects.find((project) => project.id === id))
-    .filter((project): project is Project => Boolean(project));
-  const remainingProjects = projects.filter((project) => !featuredOrder.includes(project.id));
+  const orderedProjects = [
+    ...featuredOrder
+      .map((id) => projects.find((project) => project.id === id))
+      .filter((project): project is Project => Boolean(project)),
+    ...projects.filter((project) => !featuredOrder.includes(project.id)),
+  ];
+  const initialProjects = orderedProjects.slice(0, 3);
+  const hiddenProjectsCount = orderedProjects.length - initialProjects.length;
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [selectedStudyProject, setSelectedStudyProject] = useState<Project | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -43,7 +47,7 @@ export default function ProjectsList({ projects, language }: ProjectsListProps) 
       );
 
       if (found) {
-        if (!featuredOrder.includes(found.id)) setShowAllProjects(true);
+        if (!featuredOrder.slice(0, 3).includes(found.id)) setShowAllProjects(true);
         if (customEvent.detail?.openModal !== false) {
           setSelectedStudyProject(found);
         }
@@ -69,7 +73,7 @@ export default function ProjectsList({ projects, language }: ProjectsListProps) 
       );
 
       if (found) {
-        if (!featuredOrder.includes(found.id)) setShowAllProjects(true);
+        if (!featuredOrder.slice(0, 3).includes(found.id)) setShowAllProjects(true);
         setSelectedStudyProject(found);
         setTimeout(() => {
           const el = document.getElementById(`project-item-${found.id}`) || document.getElementById('projetos');
@@ -85,9 +89,7 @@ export default function ProjectsList({ projects, language }: ProjectsListProps) 
 
   if (projects.length === 0) return null;
 
-  const displayedProjects = showAllProjects
-    ? [...featuredProjects, ...remainingProjects]
-    : featuredProjects;
+  const displayedProjects = showAllProjects ? orderedProjects : initialProjects;
 
   const categoryLabel = (project: Project) => {
     const labels = {
@@ -190,7 +192,7 @@ export default function ProjectsList({ projects, language }: ProjectsListProps) 
         ))}
       </div>
 
-      {remainingProjects.length > 0 && (
+      {hiddenProjectsCount > 0 && (
         <button
           type="button"
           aria-expanded={showAllProjects}
@@ -200,7 +202,7 @@ export default function ProjectsList({ projects, language }: ProjectsListProps) 
           <span>
             {showAllProjects
               ? isEnglish ? 'Show fewer projects' : 'Ver menos projetos'
-              : isEnglish ? `View all projects (${remainingProjects.length})` : `Ver mais projetos (${remainingProjects.length})`}
+              : isEnglish ? `View all projects (${hiddenProjectsCount})` : `Ver mais projetos (${hiddenProjectsCount})`}
           </span>
           <ArrowUpRight
             aria-hidden="true"
