@@ -17,7 +17,7 @@ export default function ProjectsList({ projects, language }: ProjectsListProps) 
   const { theme } = useApp();
   const isLight = isLightTheme(theme);
   const isEnglish = language === 'en';
-  const featuredOrder = ['11', '02', '09', '01'];
+  const featuredOrder = ['02', '09', '10', '07', '01', '11'];
   const featuredProjects = featuredOrder
     .map((id) => projects.find((project) => project.id === id))
     .filter((project): project is Project => Boolean(project));
