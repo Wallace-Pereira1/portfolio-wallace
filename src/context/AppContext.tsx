@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { ThemeId } from '../data/themes';
+import { ThemeId, normalizeTheme } from '../data/themes';
 
 type Language = 'pt' | 'en';
 export type Theme = ThemeId;
@@ -209,14 +209,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return (stored as Language) || 'pt';
   });
 
-  const [theme, setTheme] = useState<Theme>(() => {
-    const stored = localStorage.getItem('theme');
-    const validThemes: Theme[] = ['dark', 'light', 'cream', 'graphite'];
-    if (stored && validThemes.includes(stored as Theme)) {
-      return stored as Theme;
-    }
-    return 'dark';
-  });
+  const [theme, setTheme] = useState<Theme>(() => normalizeTheme(localStorage.getItem('theme')));
 
   useEffect(() => {
     localStorage.setItem('language', language);
@@ -234,8 +227,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     // 3. Atualiza as classes de tema
-    const allThemes: Theme[] = ['dark', 'light', 'cream', 'graphite'];
-    allThemes.forEach((t) => document.documentElement.classList.remove(`theme-${t}`));
+    const allThemes: Theme[] = ['dark', 'light'];
+    ['dark', 'light', 'cream', 'graphite'].forEach((t) => document.documentElement.classList.remove(`theme-${t}`));
     document.documentElement.classList.add(`theme-${theme}`);
 
     // 4. Salva a preferência

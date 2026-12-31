@@ -195,7 +195,7 @@ export default function ExperienceSection({ showHeader = true }: ExperienceSecti
         {showHeader ? (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end pb-5">
             <div className="md:col-span-8 space-y-3">
-              <span className="text-xs font-mono text-theme-muted uppercase tracking-widest block">
+              <span className="block text-xs font-semibold uppercase tracking-widest text-theme-muted">
                 {language === 'pt' ? 'Trajetória Profissional' : 'Professional Trajectory'}
               </span>
               <h2 className="font-serif text-2xl sm:text-[26px] leading-[1.15] font-medium text-theme-text tracking-[-0.015em]">
@@ -205,11 +205,11 @@ export default function ExperienceSection({ showHeader = true }: ExperienceSecti
 
             {/* Minimalist Monospace Tab Toggle */}
             <div className="md:col-span-4 flex md:justify-end">
-              <div className="flex items-center gap-4 text-xs font-mono">
+              <div className="flex items-center gap-4 text-[13px] font-semibold">
                 <button
                   type="button"
                   onClick={() => setActiveTab('trabalho')}
-                  className={`transition-colors cursor-pointer ${
+                  className={`flex min-h-11 items-center transition-colors cursor-pointer ${
                     activeTab === 'trabalho'
                       ? 'text-theme-text font-semibold underline underline-offset-4'
                       : 'text-theme-muted hover:text-theme-text'
@@ -221,7 +221,7 @@ export default function ExperienceSection({ showHeader = true }: ExperienceSecti
                 <button
                   type="button"
                   onClick={() => setActiveTab('educacao_certificados')}
-                  className={`transition-colors cursor-pointer ${
+                  className={`flex min-h-11 items-center transition-colors cursor-pointer ${
                     activeTab === 'educacao_certificados'
                       ? 'text-theme-text font-semibold underline underline-offset-4'
                       : 'text-theme-muted hover:text-theme-text'
@@ -234,16 +234,16 @@ export default function ExperienceSection({ showHeader = true }: ExperienceSecti
           </div>
         ) : (
           <div className="flex items-center justify-between pb-6">
-            <span className="text-xs font-mono uppercase tracking-wider text-theme-muted">
+            <span className="text-xs font-semibold uppercase tracking-wider text-theme-muted">
               {activeTab === 'trabalho'
                 ? (language === 'pt' ? 'Atuação Profissional' : 'Work History')
                 : (language === 'pt' ? 'Formação & Certificados' : 'Education & Credentials')}
             </span>
-            <div className="flex items-center gap-4 text-xs font-mono">
+            <div className="flex items-center gap-4 text-[13px] font-semibold">
               <button
                 type="button"
                 onClick={() => setActiveTab('trabalho')}
-                className={`transition-colors cursor-pointer ${
+                className={`flex min-h-11 items-center transition-colors cursor-pointer ${
                   activeTab === 'trabalho'
                     ? 'text-theme-text font-semibold underline underline-offset-4'
                     : 'text-theme-muted hover:text-theme-text'
@@ -255,7 +255,7 @@ export default function ExperienceSection({ showHeader = true }: ExperienceSecti
               <button
                 type="button"
                 onClick={() => setActiveTab('educacao_certificados')}
-                className={`transition-colors cursor-pointer ${
+                className={`flex min-h-11 items-center transition-colors cursor-pointer ${
                   activeTab === 'educacao_certificados'
                     ? 'text-theme-text font-semibold underline underline-offset-4'
                     : 'text-theme-muted hover:text-theme-text'
@@ -265,6 +265,14 @@ export default function ExperienceSection({ showHeader = true }: ExperienceSecti
               </button>
             </div>
           </div>
+        )}
+
+        {activeTab === 'trabalho' && (
+          <p className="max-w-3xl text-sm leading-relaxed text-theme-dim">
+            {language === 'pt'
+              ? 'Atuo em duas frentes ao mesmo tempo: automações e agentes de IA na Conversão.ai desde 2024 e, desde 2026, automação e integrações na Prata e Prata. Por isso as duas aparecem como Presente.'
+              : 'I work on two fronts at the same time: automations and AI agents at Conversão.ai since 2024 and, since 2026, automation and integrations at Prata e Prata. That is why both show as Present.'}
+          </p>
         )}
 
         {/* Tab Content */}
@@ -288,7 +296,7 @@ export default function ExperienceSection({ showHeader = true }: ExperienceSecti
                   </p>
 
                   <details className="group pt-1">
-                    <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm text-theme-text underline decoration-theme-border underline-offset-4 hover:decoration-theme-text focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-theme-text [&::-webkit-details-marker]:hidden">
+                    <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm text-theme-text underline decoration-theme-border underline-offset-4 hover:decoration-theme-text focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-theme-text [&::-webkit-details-marker]:hidden">
                       {language === 'pt' ? 'Ver mais' : 'Read more'}
                       <ChevronDown aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
                     </summary>
@@ -308,7 +316,7 @@ export default function ExperienceSection({ showHeader = true }: ExperienceSecti
                       <button
                         type="button"
                         onClick={() => handleActionClick(exp)}
-                        className="inline-flex items-center gap-1.5 text-sm text-theme-text underline decoration-theme-border underline-offset-4 hover:decoration-theme-text focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-theme-text"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm text-theme-text underline decoration-theme-border underline-offset-4 hover:decoration-theme-text focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-theme-text"
                       >
                         {exp.buttonText || (language === 'pt' ? 'Ver experiência completa' : 'View full experience')}
                       </button>
@@ -324,7 +332,7 @@ export default function ExperienceSection({ showHeader = true }: ExperienceSecti
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8">
               {/* Higher Education */}
               <div className="md:col-span-6 space-y-4">
-                <span className="text-xs font-mono uppercase tracking-widest text-theme-muted block">
+                <span className="block text-xs font-semibold uppercase tracking-widest text-theme-muted">
                   {t('exp.edu.title')}
                 </span>
                 <div className="space-y-2">
@@ -342,7 +350,7 @@ export default function ExperienceSection({ showHeader = true }: ExperienceSecti
 
               {/* Languages */}
               <div className="md:col-span-6 space-y-4">
-                <span className="text-xs font-mono uppercase tracking-widest text-theme-muted block">
+                <span className="block text-xs font-semibold uppercase tracking-widest text-theme-muted">
                   {t('exp.lang.title')}
                 </span>
                 <div className="space-y-4">

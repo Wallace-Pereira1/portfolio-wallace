@@ -106,7 +106,7 @@ export default function ProjectsList({ projects, language }: ProjectsListProps) 
       className="w-full space-y-5 sm:space-y-7"
     >
       <header className="pb-4 border-b border-theme-border/60">
-        <span className="text-xs font-mono text-theme-muted uppercase tracking-widest block mb-3">
+        <span className="text-xs font-semibold uppercase tracking-widest text-theme-muted block mb-3">
           {isEnglish ? 'Selected work' : 'Trabalhos selecionados'}
         </span>
         <h2
@@ -169,7 +169,7 @@ export default function ProjectsList({ projects, language }: ProjectsListProps) 
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wide text-theme-text underline decoration-theme-border underline-offset-4 transition-colors hover:decoration-theme-text"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-theme-text underline decoration-theme-border underline-offset-4 transition-colors hover:decoration-theme-text"
                   >
                     {isEnglish ? 'Live' : 'Acessar'}
                     <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
@@ -181,7 +181,7 @@ export default function ProjectsList({ projects, language }: ProjectsListProps) 
                     triggerRef.current = event.currentTarget;
                     setSelectedStudyProject(project);
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wide text-theme-dim underline decoration-theme-border underline-offset-4 transition-colors hover:text-theme-text hover:decoration-theme-text"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-theme-dim underline decoration-theme-border underline-offset-4 transition-colors hover:text-theme-text hover:decoration-theme-text"
                 >
                   {isEnglish ? 'Case study' : 'Estudo de caso'}
                   <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -197,7 +197,7 @@ export default function ProjectsList({ projects, language }: ProjectsListProps) 
           type="button"
           aria-expanded={showAllProjects}
           onClick={() => setShowAllProjects((current) => !current)}
-          className="group flex w-full items-center justify-between border border-theme-border/70 bg-theme-surface/35 px-4 py-3 text-left font-mono text-xs uppercase tracking-wide text-theme-dim transition-colors hover:border-theme-muted hover:text-theme-text sm:px-5"
+          className="group flex min-h-11 w-full items-center justify-between border border-theme-border/70 bg-theme-surface/35 px-4 py-3 text-left text-[13px] font-semibold uppercase tracking-wide text-theme-dim transition-colors hover:border-theme-muted hover:text-theme-text sm:px-5"
         >
           <span>
             {showAllProjects

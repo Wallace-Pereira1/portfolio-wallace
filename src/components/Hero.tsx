@@ -1,19 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
-import { ArrowUpRight, FileDown, MessageCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { FileDown, MessageCircle } from 'lucide-react';
 import { downloadResumePdf } from '../utils/generateResumePdf';
 import { trackEvent } from '../utils/analytics';
-import { currentStack } from '../data/stack';
-import type { Project } from '../types';
-import TechIcon from './TechIcon';
 import { wallaceFoto } from '../assets/wallace-foto';
 
-interface HeroProps {
-  projects: Project[];
-}
-
-export default function Hero({ projects }: HeroProps) {
+export default function Hero() {
   const { language, t } = useApp();
 
   // Alternância suave entre Pereira e Carvalho (homenagem materna com digitação fluida)
@@ -123,7 +115,7 @@ export default function Hero({ projects }: HeroProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('whatsapp_click')}
-                  className="inline-flex items-center gap-2 border border-theme-border bg-theme-text/[0.08] px-4 py-2.5 text-sm font-mono uppercase tracking-wider text-theme-text transition-colors hover:border-theme-muted hover:bg-theme-text/[0.14] rounded-lg"
+                  className="inline-flex min-h-11 items-center gap-2 border border-theme-border bg-theme-text/[0.08] px-4 py-2.5 text-sm font-semibold text-theme-text transition-colors hover:border-theme-muted hover:bg-theme-text/[0.14] rounded-lg"
                   title={language === 'pt' ? 'Conversar no WhatsApp com texto pronto' : 'Chat on WhatsApp with preset message'}
                 >
                   <MessageCircle aria-hidden="true" className="h-4 w-4 text-theme-dim" />
@@ -136,7 +128,7 @@ export default function Hero({ projects }: HeroProps) {
                     trackEvent('resume_download');
                     downloadResumePdf(language);
                   }}
-                  className="inline-flex items-center gap-2 py-2 text-sm text-theme-dim underline decoration-theme-border underline-offset-4 transition-colors hover:text-theme-text hover:decoration-theme-text"
+                  className="inline-flex min-h-11 items-center gap-2 py-2 text-sm text-theme-dim underline decoration-theme-border underline-offset-4 transition-colors hover:text-theme-text hover:decoration-theme-text"
                   title={language === 'pt' ? 'Baixar Currículo em PDF' : 'Download Resume as PDF'}
                 >
                   <FileDown aria-hidden="true" className="h-4 w-4" />
@@ -161,99 +153,16 @@ export default function Hero({ projects }: HeroProps) {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 items-stretch gap-4 md:grid-cols-2">
-          <div className="h-full">
-            <Link
-              to="/#contato"
-              aria-label={language === 'pt' ? 'Disponibilidade e contato' : 'Availability and contact'}
-              className="group relative flex h-full min-h-[116px] flex-col gap-3 bg-theme-surface/80 hover:bg-theme-card/80 p-5 rounded-xl transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-theme-text"
-            >
-              <span className="font-mono text-xs uppercase tracking-wide text-theme-muted">
-                {language === 'pt' ? 'Disponibilidade' : 'Availability'}
-              </span>
-              <span className="pr-8 leading-relaxed text-theme-dim">
-                <span className="block text-[15px] text-theme-text">
-                  {language === 'pt' ? 'Aberto a vagas full stack' : 'Open to full stack roles'}
-                </span>
-                <span className="block text-[13px]">{language === 'pt' ? 'Rio de Janeiro · remoto/híbrido' : 'Rio de Janeiro · remote/hybrid'}</span>
-                <span className="block text-[13px] text-theme-muted">{t('hero.stat1.val')} {language === 'pt' ? 'de experiência' : 'of experience'}</span>
-              </span>
-              <ArrowUpRight aria-hidden="true" className="absolute right-5 top-5 h-4 w-4 text-theme-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
-
-          <div className="h-full">
-            <Link
-              to="/#tecnologias"
-              aria-label={language === 'pt' ? 'Stack atual e competências' : 'Current stack and skills'}
-              className="group relative flex h-full min-h-[116px] flex-col gap-3 bg-theme-surface/80 hover:bg-theme-card/80 p-5 rounded-xl transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-theme-text"
-            >
-              <span className="font-mono text-xs uppercase tracking-wide text-theme-muted">
-                {language === 'pt' ? 'Stack atual' : 'Current stack'}
-              </span>
-              <ul className="flex flex-wrap items-center gap-x-3 gap-y-2 pr-8">
-                {currentStack.map((technology) => (
-                  <li key={technology} className="flex items-center gap-2 text-[13px] text-theme-dim">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] border border-theme-border/80 bg-theme-surface">
-                      <TechIcon name={technology} className="h-4 w-4 opacity-100" colorMode="brand" />
-                    </span>
-                    <span>{technology}</span>
-                  </li>
-                ))}
-              </ul>
-              <ArrowUpRight aria-hidden="true" className="absolute right-5 top-5 h-4 w-4 text-theme-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
-
-          <div className="h-full">
-            <Link
-              to="/#projetos"
-              aria-label={language === 'pt' ? 'Projetos selecionados' : 'Selected projects'}
-              className="group relative flex h-full min-h-[116px] flex-col gap-3 bg-theme-surface/80 hover:bg-theme-card/80 p-5 rounded-xl transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-theme-text"
-            >
-              <span className="font-mono text-xs uppercase tracking-wide text-theme-muted">
-                {language === 'pt' ? 'Projetos' : 'Projects'}
-              </span>
-              <span className="pr-8 leading-relaxed text-theme-dim">
-                <span className="mb-1 block text-[15px] text-theme-text">
-                  {projects.length} {language === 'pt' ? 'projetos' : 'projects'}
-                </span>
-                {projects.slice(0, 2).map((project) => (
-                  <span key={project.id} className="block text-[13px] text-theme-muted">{project.title}</span>
-                ))}
-              </span>
-              <ArrowUpRight aria-hidden="true" className="absolute right-5 top-5 h-4 w-4 text-theme-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
-
-          <div className="h-full">
-            <Link
-              to="/#experiencia"
-              aria-label={language === 'pt' ? 'Experiências e atuações profissionais' : 'Professional experience and roles'}
-              className="group relative flex h-full min-h-[116px] flex-col gap-3 bg-theme-surface/80 hover:bg-theme-card/80 p-5 rounded-xl transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-theme-text"
-            >
-              <span className="font-mono text-xs uppercase tracking-wide text-theme-muted">
-                {language === 'pt' ? 'Experiências' : 'Experience'}
-              </span>
-              <span className="pr-8 leading-relaxed text-theme-dim">
-                <span className="mb-1 block text-[15px] text-theme-text">
-                  {language === 'pt' ? 'Full Stack, Automação & IA' : 'Full Stack, Automation & AI'}
-                </span>
-                <span className="block text-[13px] text-theme-muted">
-                  {language === 'pt'
-                    ? 'Integrações via APIs, webhooks e fluxos n8n'
-                    : 'API, webhook & n8n workflow integrations'}
-                </span>
-                <span className="block text-[13px] text-theme-muted">
-                  {language === 'pt'
-                    ? 'Interfaces web com React, Angular e TypeScript'
-                    : 'Web interfaces with React, Angular & TypeScript'}
-                </span>
-              </span>
-              <ArrowUpRight aria-hidden="true" className="absolute right-5 top-5 h-4 w-4 text-theme-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
-        </div>
+        <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-theme-dim">
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-theme-text" />
+          <span className="font-semibold text-theme-text">
+            {language === 'pt' ? 'Aberto a vagas full stack' : 'Open to full stack roles'}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>{language === 'pt' ? 'Rio de Janeiro, remoto ou híbrido' : 'Rio de Janeiro, remote or hybrid'}</span>
+          <span aria-hidden="true">·</span>
+          <span>{t('hero.stat1.val')} {language === 'pt' ? 'de experiência' : 'of experience'}</span>
+        </p>
       </div>
     </section>
   );

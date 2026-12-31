@@ -70,7 +70,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
         {showHeader && (
           <div className="space-y-6">
             <div className="space-y-3">
-              <span className="text-xs font-mono text-theme-muted uppercase tracking-widest block">
+              <span className="text-xs font-semibold uppercase tracking-widest text-theme-muted block">
                 {language === 'pt' ? 'Contato & Disponibilidade' : 'Contact & Availability'}
               </span>
               <h2 className="font-serif text-2xl sm:text-[26px] leading-[1.15] font-medium text-theme-text tracking-[-0.015em]">
@@ -89,7 +89,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
           {/* Official Channels & Coordinates */}
           <div className="md:col-span-5 space-y-8">
             <div className="space-y-2">
-              <span className="text-xs font-mono uppercase tracking-widest text-theme-muted block">
+              <span className="text-xs font-semibold uppercase tracking-widest text-theme-muted block">
                 {language === 'pt' ? 'Canais' : 'Channels'}
               </span>
             </div>
@@ -101,7 +101,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
                 className="py-4 flex items-center justify-between group"
               >
                 <div className="space-y-0.5">
-                  <span className="text-xs font-mono uppercase text-theme-muted block">
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-theme-muted">
                     {language === 'pt' ? 'E-mail Direto' : 'Direct Email'}
                   </span>
                   <span className="text-sm font-mono text-theme-text group-hover:text-theme-dim transition-colors">
@@ -118,7 +118,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
                 className="py-4 flex items-center justify-between group"
               >
                 <div className="space-y-0.5">
-                  <span className="text-xs font-mono uppercase text-theme-muted block">LinkedIn</span>
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-theme-muted">LinkedIn</span>
                   <span className="text-sm font-mono text-theme-text group-hover:text-theme-dim transition-colors">
                     linkedin.com/in/wallacepereira-in
                   </span>
@@ -133,7 +133,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
                 className="py-4 flex items-center justify-between group"
               >
                 <div className="space-y-0.5">
-                  <span className="text-xs font-mono uppercase text-theme-muted block">GitHub</span>
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-theme-muted">GitHub</span>
                   <span className="text-sm font-mono text-theme-text group-hover:text-theme-dim transition-colors">
                     github.com/Wallace-Pereira1
                   </span>
@@ -148,7 +148,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
                 className="py-4 flex items-center justify-between group"
               >
                 <div className="space-y-0.5">
-                  <span className="text-xs font-mono uppercase text-theme-muted block">Instagram</span>
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-theme-muted">Instagram</span>
                   <span className="text-sm font-mono text-theme-text group-hover:text-theme-dim transition-colors">
                     @wallacepereira.dev
                   </span>
@@ -168,7 +168,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
                 className="py-4 flex items-center justify-between group"
               >
                 <div className="space-y-0.5">
-                  <span className="text-xs font-mono uppercase text-theme-muted block">WhatsApp</span>
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-theme-muted">WhatsApp</span>
                   <span className="text-sm font-mono text-theme-text group-hover:text-theme-dim transition-colors">
                     +55 (21) 99968-8381
                   </span>
@@ -211,7 +211,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label htmlFor="contact-nome" className="text-xs font-mono text-theme-muted uppercase tracking-wider">
+                    <label htmlFor="contact-nome" className="text-xs font-semibold uppercase tracking-wider text-theme-muted">
                       {t('foot.form.name')} *
                     </label>
                     <input
@@ -227,7 +227,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
                   </div>
 
                   <div className="space-y-1">
-                    <label htmlFor="contact-email" className="text-xs font-mono text-theme-muted uppercase tracking-wider">
+                    <label htmlFor="contact-email" className="text-xs font-semibold uppercase tracking-wider text-theme-muted">
                       {t('foot.form.email')} *
                     </label>
                     <input
@@ -244,7 +244,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
                 </div>
 
                 <div className="space-y-1">
-                  <label htmlFor="contact-recompensa" className="block text-xs font-mono text-theme-muted uppercase tracking-normal leading-snug">
+                  <label htmlFor="contact-recompensa" className="block text-xs font-semibold uppercase tracking-normal leading-snug text-theme-muted">
                     {t('foot.form.subject')}
                   </label>
                   <select
@@ -262,7 +262,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
                 </div>
 
                 <div className="space-y-1">
-                  <label htmlFor="contact-mensagem" className="text-xs font-mono text-theme-muted uppercase tracking-wider">
+                  <label htmlFor="contact-mensagem" className="text-xs font-semibold uppercase tracking-wider text-theme-muted">
                     {t('foot.form.msg')} *
                   </label>
                   <textarea
@@ -293,7 +293,7 @@ export default function ContactSection({ showHeader = true }: ContactSectionProp
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 bg-theme-text text-theme-bg hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed text-sm font-mono uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-2 font-medium cursor-pointer"
+                  className="w-full py-3 bg-theme-text text-theme-bg hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed text-sm font-semibold uppercase tracking-wider rounded-lg transition-all flex items-center justify-center gap-2 font-medium cursor-pointer"
                 >
                   {loading ? (
                     <>
