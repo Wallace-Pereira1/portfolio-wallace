@@ -5,16 +5,16 @@
   --navbar-height: 65px;
   --section-scroll-offset: calc(var(--navbar-height) + 16px);
   --content-width: 780px;
-  --bg-color: #08090a;
-  --text-color: #f2f3f5;
-  --surface-color: #0d0e10;
-  --card-color: #121316;
-  --border-color: #1c1e22;
-  --border-subtle: #141518;
-  --text-dim: #9ea4b0;
-  --text-muted: #8d93a1;
-  --accent-color: #f2f3f5;
-  --accent-muted: #272a30;
+  --bg-color: #1c1c1e;
+  --text-color: #f5f5f7;
+  --surface-color: #2c2c2e;
+  --card-color: #3a3a3c;
+  --border-color: #48484a;
+  --border-subtle: #323236;
+  --text-dim: #aeaeb2;
+  --text-muted: #8e8e93;
+  --accent-color: #f5f5f7;
+  --accent-muted: #48484a;
 }
 
 @media (min-width: 640px) {
@@ -37,31 +37,6 @@
   --accent-muted: #d1d5db;
 }
 
-:root[data-theme="cream"] {
-  --bg-color: #f4efe6;
-  --surface-color: #faf6ee;
-  --card-color: #ebe3d3;
-  --border-color: #dcd2c0;
-  --border-subtle: #e8e0d0;
-  --text-color: #2b2620;
-  --text-dim: #574e44;
-  --text-muted: #756b5f;
-  --accent-color: #2b2620;
-  --accent-muted: #cfc3ae;
-}
-
-:root[data-theme="graphite"] {
-  --bg-color: #1c1c1e;
-  --surface-color: #2c2c2e;
-  --card-color: #3a3a3c;
-  --border-color: #48484a;
-  --border-subtle: #323236;
-  --text-color: #f5f5f7;
-  --text-dim: #aeaeb2;
-  --text-muted: #8e8e93;
-  --accent-color: #f5f5f7;
-  --accent-muted: #48484a;
-}
 
 @theme {
   --color-theme-bg: var(--bg-color);
@@ -75,8 +50,8 @@
   --color-theme-accent: var(--accent-color);
   --color-brand-blue: var(--accent-color);
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  /* "serif" é só o nome da classe usada nos títulos; aqui ela aponta para a JetBrains Mono */
-  --font-serif: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* "serif" é só o nome da classe usada nos títulos; título é sans forte, mono fica em fluxo e rótulo técnico */
+  --font-serif: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
@@ -144,11 +119,9 @@ img, svg, video {
   background: var(--text-muted);
 }
 
-/* Editorial Minimalist Nav */
+/* Cabeçalho opaco: nenhum texto da página passa por trás */
 .editorial-nav {
-  background: color-mix(in srgb, var(--bg-color) 92%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: var(--bg-color);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -291,8 +264,8 @@ img, svg, video {
    Cor dos contornos: --accent-rgb (branco no escuro, grafite no claro).
    ============================================================ */
 :root {
-  --accent-rgb: 242 243 245;
-  --offset-fill: #0c0d10;
+  --accent-rgb: 245 245 247;
+  --offset-fill: #242426;
   --offset-line: rgb(var(--accent-rgb) / 0.26);
 }
 
@@ -303,17 +276,6 @@ img, svg, video {
   --offset-line: rgb(var(--accent-rgb) / 0.3);
 }
 
-:root[data-theme="cream"] {
-  --accent-rgb: 43 38 32;
-  --offset-fill: #e7dfd0;
-  --offset-line: rgb(var(--accent-rgb) / 0.26);
-}
-
-:root[data-theme="graphite"] {
-  --accent-rgb: 245 245 247;
-  --offset-fill: #242426;
-  --offset-line: rgb(var(--accent-rgb) / 0.26);
-}
 
 /* Efeito "3D em 2D": um retângulo atrás, deslocado para baixo e para a direita */
 .offset-card,
@@ -360,8 +322,8 @@ img, svg, video {
   mask-image: radial-gradient(140% 90% at 50% 0%, #000 0%, rgba(0,0,0,0.65) 45%, transparent 92%);
 }
 
-/* Títulos em mono: espaçamento mais fechado, cara de interface */
+/* Títulos em sans forte para hierarquia clara */
 .font-serif {
-  letter-spacing: -0.03em;
-  font-feature-settings: "calt" 1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
 }

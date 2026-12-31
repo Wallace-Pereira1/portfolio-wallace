@@ -21,7 +21,7 @@ export default function PageHeader({ number, eyebrow, title, description, meta =
         {/* Editorial Heading: Eyebrow Context -> Short Strong H1 -> Specific Description */}
         <div className="space-y-3 sm:space-y-4 max-w-4xl">
           {(eyebrow || number) && (
-            <div className="text-xs font-mono uppercase tracking-widest text-theme-muted font-medium">
+            <div className="text-xs font-semibold uppercase tracking-widest text-theme-muted font-medium">
               {eyebrow || number}
             </div>
           )}
